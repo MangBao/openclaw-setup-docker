@@ -43,7 +43,7 @@ _Đóng gói Docker - Bảo mật tuyệt đối - Tích hợp Telegram siêu t�
 ```mermaid
 graph TD
     User[Người dùng Telegram] <-->|Chat| Bot[Telegram API]
-    Bot <-->|Webhook/Polling| Gateway[OpenClaw Gateway :18790]
+    Bot <-->|Webhook/Polling| Gateway[OpenClaw Gateway :18789]
 
     subgraph Mạng nội bộ Docker (Docker Internal Network)
         Gateway <-->|Đăng ký ẩn danh| CLI[OpenClaw CLI]
@@ -52,7 +52,7 @@ graph TD
 
     Ollama -->|Load dữ liệu| Mem[Card đồ họa (GPU) / VRAM]
 
-    Admin[Quản trị Local] -->|Quản lý UI| UI[Web Dashboard :18790]
+    Admin[Quản trị Local] -->|Quản lý UI| UI[Web Dashboard :18789]
     UI <-->|Mã Token| Gateway
 ```
 
@@ -71,7 +71,7 @@ graph TD
 
 - **Docker Engine** & **Docker Compose**
 - **Nvidia GPU Toolkit** (Khuyên dùng mạnh mẽ để chạy Ollama)
-- Cổng kết nối (Ports): Kiểm tra máy mình để trống port `11434` và `18790`.
+- Cổng kết nối (Ports): Kiểm tra máy mình để trống port `11434` và `18789`.
 
 ### 2️⃣ Khởi tạo thư mục
 
@@ -109,7 +109,7 @@ Ghép nối Telegram bot của bạn với Gateway:
 docker compose exec openclaw-cli openclaw pairing approve telegram <MÃ_PAIR_CỦA_BẠN>
 ```
 
-Mở [http://127.0.0.1:18790](http://127.0.0.1:18790) trong trình duyệt Chrome / Edge để chiêm ngưỡng Gateway Dashboard.
+Mở [http://127.0.0.1:18789](http://127.0.0.1:18789) trong trình duyệt Chrome / Edge để chiêm ngưỡng Gateway Dashboard.
 
 ---
 

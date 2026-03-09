@@ -14,7 +14,7 @@
   },
   "telegram": {
     "enabled": true,
-    "botToken": "8797010363:AAF86jyMFd2xGZX7q_OBpdbDKwqFaUCr9a8",
+    "botToken": "<your_telegram_bot_token>",
     "dmPolicy": "pairing"
   },
   "sandbox": {

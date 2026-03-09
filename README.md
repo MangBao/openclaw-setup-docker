@@ -43,7 +43,7 @@ _Fully Containerized - Privacy First - Instant Telegram Integration_
 ```mermaid
 graph TD
     User[Telegram User] <-->|Chat| Bot[Telegram API]
-    Bot <-->|Webhook/Polling| Gateway[OpenClaw Gateway :18790]
+    Bot <-->|Webhook/Polling| Gateway[OpenClaw Gateway :18789]
 
     subgraph Docker Internal Network
         Gateway <-->|Implicit Registration| CLI[OpenClaw CLI]
@@ -52,7 +52,7 @@ graph TD
 
     Ollama -->|Load| Mem[Local GPU / VRAM]
 
-    Admin[Local Admin] -->|Manage| UI[Web Dashboard :18790]
+    Admin[Local Admin] -->|Manage| UI[Web Dashboard :18789]
     UI <-->|Auth Token| Gateway
 ```
 
@@ -71,7 +71,7 @@ graph TD
 
 - **Docker Engine** & **Docker Compose**
 - **Nvidia GPU Toolkit** (Recommended for Ollama acceleration)
-- Output Port Check: Ensure `11434` and `18790` are free.
+- Output Port Check: Ensure `11434` and `18789` are free.
 
 ### 2️⃣ Setup Repository
 
@@ -109,7 +109,7 @@ Pair your Telegram bot with your newly minted gateway:
 docker compose exec openclaw-cli openclaw pairing approve telegram <YOUR_PAIRING_CODE>
 ```
 
-Open [http://127.0.0.1:18790](http://127.0.0.1:18790) in your browser to access the Gateway Dashboard.
+Open [http://127.0.0.1:18789](http://127.0.0.1:18789) in your browser to access the Gateway Dashboard.
 
 ---
 

@@ -11,6 +11,7 @@ services:
     deploy:
       resources:
         reservations:
+          # Requires NVIDIA Container Toolkit / nvidia runtime
           devices:
             - driver: nvidia
               count: 1
@@ -26,10 +27,10 @@ services:
     depends_on:
       - ollama
     ports:
-      - "${OPENCLAW_PORT:-18790}:18789"
+      - "${OPENCLAW_PORT:-18789}:18789"
     volumes:
-      - ~/.openclaw:/home/node/.openclaw
-      - ~/openclaw/workspace:/home/node/openclaw/workspace
+      - ${HOME}/.openclaw:/home/node/.openclaw
+      - ${HOME}/openclaw/workspace:/home/node/openclaw/workspace
     environment:
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
       - OPENAI_API_KEY=${OPENAI_API_KEY}
@@ -46,8 +47,8 @@ services:
     container_name: openclaw-cli
     entrypoint: ["openclaw"]
     volumes:
-      - ~/.openclaw:/home/node/.openclaw
-      - ~/openclaw/workspace:/home/node/openclaw/workspace
+      - ${HOME}/.openclaw:/home/node/.openclaw
+      - ${HOME}/openclaw/workspace:/home/node/openclaw/workspace
     environment:
       - OLLAMA_HOST=http://ollama:11434
       - OLLAMA_API_KEY=ollama-local

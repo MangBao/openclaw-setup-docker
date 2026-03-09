@@ -14,7 +14,10 @@ if [ ! -f .env ]; then
   echo "❌ File .env không tồn tại. Chạy: cp .env.example .env"
   exit 1
 fi
-export $(grep -v '^#' .env | xargs)
+while IFS='=' read -r key value; do
+  [[ -z "$key" || "$key" =~ ^# ]] && continue
+  export "$key=$value"
+done < .env
 
 # Tạo thư mục volumes
 mkdir -p ~/.openclaw
@@ -25,7 +28,7 @@ mkdir -p ~/openclaw/workspace/coding
 if [ ! -f ~/.openclaw/openclaw.json ]; then
   echo "📋 Tạo openclaw.json từ template..."
   cp config/openclaw.example.json ~/.openclaw/openclaw.json
-  sed -i "s|<your_telegram_bot_token>|$TELEGRAM_BOT_TOKEN|g" ~/.openclaw/openclaw.json
+  sed -i "s|\"botToken\": \".*\"|\"botToken\": \"$TELEGRAM_BOT_TOKEN\"|g" ~/.openclaw/openclaw.json
 fi
 
 # Pull OpenClaw image
@@ -50,13 +53,21 @@ docker compose up -d openclaw-gateway
 
 # Đợi service sẵn sàng
 echo "⏳ Waiting for OpenClaw Gateway..."
+HEALTHY=0
 for i in $(seq 1 30); do
   if curl -s http://localhost:${OPENCLAW_PORT:-18789}/health > /dev/null 2>&1; then
+    HEALTHY=1
     break
   fi
   sleep 2
   echo "  ... ($i/30)"
 done
+
+if [ "$HEALTHY" -eq 0 ]; then
+  echo "❌ Error: OpenClaw Gateway failed to start on http://localhost:${OPENCLAW_PORT:-18789}/health after 30 attempts."
+  echo "👉 Please check logs: docker compose logs openclaw-gateway"
+  exit 1
+fi
 
 # Cấu hình gateway bảo mật
 echo "🔒 Configuring gateway security..."
