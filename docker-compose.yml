@@ -1,0 +1,64 @@
+services:
+  # ── Ollama: Local LLM server (chạy GPU NVIDIA) ──────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama # Lưu model đã pull
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - openclaw-net
+
+  # ── OpenClaw Gateway ────────────────────────────────────────────
+  openclaw-gateway:
+    image: ${OPENCLAW_IMAGE:-ghcr.io/openclaw/openclaw:latest}
+    container_name: openclaw-gateway
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    ports:
+      - "${OPENCLAW_PORT:-18790}:18789"
+    volumes:
+      - ~/.openclaw:/home/node/.openclaw
+      - ~/openclaw/workspace:/home/node/openclaw/workspace
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OLLAMA_HOST=http://ollama:11434
+      - OLLAMA_API_KEY=ollama-local
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - NODE_OPTIONS=--dns-result-order=ipv4first
+    networks:
+      - openclaw-net
+
+  # ── OpenClaw CLI (chỉ chạy khi cần) ────────────────────────────
+  openclaw-cli:
+    image: ${OPENCLAW_IMAGE:-ghcr.io/openclaw/openclaw:latest}
+    container_name: openclaw-cli
+    entrypoint: ["openclaw"]
+    volumes:
+      - ~/.openclaw:/home/node/.openclaw
+      - ~/openclaw/workspace:/home/node/openclaw/workspace
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - OLLAMA_API_KEY=ollama-local
+    networks:
+      - openclaw-net
+    profiles:
+      - cli
+
+volumes:
+  ollama_data: # Volume lưu models Ollama
+
+networks:
+  openclaw-net:
+    driver: bridge

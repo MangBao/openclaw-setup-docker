@@ -1,0 +1,31 @@
+{
+  "gateway": {
+    "mode": "local",
+    "bind": "any",
+    "port": 18789
+  },
+  "llm": {
+    "provider": "ollama",
+    "host": "http://ollama:11434",
+    "models": {
+      "default": "llama3.2:3b",
+      "coding": "qwen2.5-coder:1.5b"
+    }
+  },
+  "telegram": {
+    "enabled": true,
+    "botToken": "8797010363:AAF86jyMFd2xGZX7q_OBpdbDKwqFaUCr9a8",
+    "dmPolicy": "pairing"
+  },
+  "sandbox": {
+    "mode": "non-main"
+  },
+  "session": {
+    "reset": {
+      "mode": "manual"
+    }
+  },
+  "workspace": {
+    "path": "/home/user/openclaw/workspace"
+  }
+}
